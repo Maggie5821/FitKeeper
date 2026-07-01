@@ -158,6 +158,7 @@ export const HomePage = (): JSX.Element => {
 
       <WeightRecordSheet
         isOpen={isWeightSheetOpen}
+        initialWeightKg={snapshot.currentWeightKg}
         isSubmitting={isCreatingRecord}
         onSubmit={createRecord}
         onClose={() => setWeightSheetOpen(false)}

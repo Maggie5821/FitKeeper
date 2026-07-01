@@ -15,7 +15,7 @@ type MealEntrySheetProps = {
     calories: number;
     date: string;
     note?: string;
-  }) => Promise<void>;
+  }) => Promise<unknown>;
   onClose: () => void;
 };
 
@@ -31,7 +31,7 @@ export const MealEntrySheet = ({
   const [note, setNote] = useState('');
   const mealLabel = MEAL_DEFINITIONS.find((meal) => meal.type === mealType)?.label ?? '餐食';
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<unknown> => {
     event.preventDefault();
     if (!mealType) {
       return;

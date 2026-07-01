@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { Sheet } from '@/components/ui/Sheet';
@@ -6,20 +6,32 @@ import { getTodayDate } from '@/utils/date';
 
 type WeightRecordSheetProps = {
   isOpen: boolean;
+  initialWeightKg?: number;
   isSubmitting: boolean;
-  onSubmit: (input: { weightKg: number; date: string; note?: string }) => Promise<void>;
+  onSubmit: (input: { weightKg: number; date: string; note?: string }) => Promise<unknown>;
   onClose: () => void;
 };
 
 export const WeightRecordSheet = ({
   isOpen,
+  initialWeightKg = 68.5,
   isSubmitting,
   onSubmit,
   onClose,
 }: WeightRecordSheetProps): JSX.Element => {
-  const [weightKg, setWeightKg] = useState('68.5');
+  const [weightKg, setWeightKg] = useState(String(initialWeightKg));
   const [date, setDate] = useState(getTodayDate());
   const [note, setNote] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    setWeightKg(String(initialWeightKg));
+    setDate(getTodayDate());
+    setNote('');
+  }, [initialWeightKg, isOpen]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();

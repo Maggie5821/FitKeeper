@@ -12,7 +12,7 @@ type ProfileSetupSheetProps = {
     heightCm: number;
     initialWeightKg: number;
     plan: CaloriePlanType;
-  }) => Promise<void>;
+  }) => Promise<unknown>;
   onClose: () => void;
 };
 
